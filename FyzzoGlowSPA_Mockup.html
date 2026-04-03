@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FyzzoGlowSPA – Skincare & Spa, Lagos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --rose:    #C97B84;
+    --blush:   #E8B4BC;
+    --gold:    #C9A96E;
+    --gold2:   #EDD9A3;
+    --cream:   #FDF8F2;
+    --warm:    #F7EEE6;
+    --dark:    #2A1F1F;
+    --charcoal:#4A3F3F;
+    --gray:    #8A7A7A;
+    --white:   #FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+
+  /* ── NAV ── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 6%;
+    background:rgba(253,248,242,.96);backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(201,123,132,.15);
+    animation:fadeDown .7s ease both;
+  }
+  .logo{display:flex;align-items:center;gap:12px;}
+  .logo-mark{width:42px;height:42px;border-radius:50%;
+    background:linear-gradient(135deg,var(--rose),var(--gold));
+    display:flex;align-items:center;justify-content:center;font-size:18px;
+    box-shadow:0 4px 16px rgba(201,123,132,.35);}
+  .logo-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--dark);line-height:1.1;}
+  .logo-name span{display:block;font-family:'Jost',sans-serif;font-size:.58rem;color:var(--gold);letter-spacing:3px;font-weight:500;text-transform:uppercase;}
+  .nav-links{display:flex;gap:32px;list-style:none;}
+  .nav-links a{color:var(--charcoal);text-decoration:none;font-size:.85rem;font-weight:400;letter-spacing:.5px;transition:color .2s;}
+  .nav-links a:hover{color:var(--rose);}
+  .nav-cta{background:linear-gradient(135deg,var(--rose),var(--blush));color:var(--white);
+    padding:10px 24px;border-radius:50px;font-size:.85rem;font-weight:600;
+    text-decoration:none;letter-spacing:.3px;
+    box-shadow:0 4px 20px rgba(201,123,132,.3);transition:transform .2s,box-shadow .2s;}
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(201,123,132,.4);}
+
+  /* ── HERO ── */
+  .hero{
+    min-height:100vh;
+    background:linear-gradient(160deg, #FDF3EE 0%, #F9EAE3 50%, #FDF8F2 100%);
+    display:flex;align-items:center;
+    padding:130px 6% 80px;
+    position:relative;overflow:hidden;
+  }
+  /* Decorative circles */
+  .deco-circle{position:absolute;border-radius:50%;pointer-events:none;}
+  .dc1{width:600px;height:600px;top:-150px;right:-180px;
+    background:radial-gradient(circle,rgba(201,123,132,.18) 0%,transparent 70%);}
+  .dc2{width:400px;height:400px;bottom:-100px;left:-120px;
+    background:radial-gradient(circle,rgba(201,169,110,.12) 0%,transparent 70%);}
+  .dc3{width:200px;height:200px;top:30%;right:30%;
+    background:radial-gradient(circle,rgba(232,180,188,.15) 0%,transparent 70%);}
+
+  .petal{position:absolute;opacity:.18;font-size:2.5rem;animation:floatPetal linear infinite;}
+  .p1{top:15%;left:8%;animation-duration:18s;animation-delay:0s;}
+  .p2{top:60%;left:15%;animation-duration:22s;animation-delay:3s;}
+  .p3{top:25%;right:12%;animation-duration:20s;animation-delay:6s;}
+  .p4{top:70%;right:20%;animation-duration:16s;animation-delay:1s;}
+
+  .hero-inner{max-width:1200px;margin:0 auto;width:100%;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;}
+
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;
+    background:rgba(201,123,132,.1);border:1px solid rgba(201,123,132,.25);
+    padding:7px 18px;border-radius:50px;
+    font-size:.7rem;color:var(--rose);letter-spacing:2.5px;font-weight:600;text-transform:uppercase;
+    margin-bottom:22px;animation:fadeUp .8s .2s both;}
+  .hero h1{font-family:'Cormorant Garamond',serif;
+    font-size:clamp(2.8rem,5.5vw,4.8rem);color:var(--dark);
+    line-height:1.1;font-weight:300;margin-bottom:20px;animation:fadeUp .8s .3s both;}
+  .hero h1 strong{font-weight:600;color:var(--rose);}
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero-desc{font-size:1.02rem;color:var(--gray);line-height:1.85;max-width:460px;
+    margin-bottom:38px;font-weight:300;animation:fadeUp .8s .4s both;}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .8s .5s both;}
+  .btn-rose{background:linear-gradient(135deg,var(--rose),var(--blush));color:var(--white);
+    padding:15px 34px;border-radius:50px;font-weight:600;text-decoration:none;font-size:.92rem;
+    letter-spacing:.3px;box-shadow:0 10px 36px rgba(201,123,132,.35);
+    transition:transform .2s,box-shadow .2s;}
+  .btn-rose:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(201,123,132,.45);}
+  .btn-ghost{border:1.5px solid var(--rose);color:var(--rose);
+    padding:15px 30px;border-radius:50px;font-weight:500;text-decoration:none;font-size:.92rem;
+    transition:background .2s,color .2s;}
+  .btn-ghost:hover{background:var(--rose);color:var(--white);}
+
+  .hero-trust{display:flex;gap:30px;margin-top:44px;animation:fadeUp .8s .6s both;}
+  .ht{border-left:2px solid var(--blush);padding-left:14px;}
+  .ht-num{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--dark);font-weight:600;}
+  .ht-lbl{font-size:.72rem;color:var(--gray);letter-spacing:.5px;text-transform:uppercase;}
+
+  /* hero visual */
+  .hero-visual{position:relative;animation:fadeUp .8s .35s both;}
+  .glow-card{
+    background:var(--white);border-radius:32px;padding:36px;
+    box-shadow:0 30px 80px rgba(201,123,132,.18);
+    position:relative;border:1px solid rgba(201,123,132,.1);
+    display:flex;flex-direction:column;gap:20px;
+  }
+  .card-header{display:flex;align-items:center;gap:14px;}
+  .card-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));
+    display:flex;align-items:center;justify-content:center;font-size:24px;}
+  .card-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--dark);font-weight:600;}
+  .card-sub{font-size:.78rem;color:var(--gray);}
+  .spa-imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .spa-img{border-radius:18px;height:110px;display:flex;align-items:center;justify-content:center;
+    font-size:42px;flex-direction:column;gap:6px;}
+  .spa-img span{font-size:.72rem;color:var(--gray);font-weight:500;}
+  .si1{background:linear-gradient(135deg,#FDE8EC,#F9D0D8);}
+  .si2{background:linear-gradient(135deg,#FDF0DE,#F7E4C0);}
+  .si3{background:linear-gradient(135deg,#E8F4F0,#D0ECE4);}
+  .si4{background:linear-gradient(135deg,#F0E8FD,#E4D0F0);}
+  .card-badge{position:absolute;top:-16px;right:20px;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));
+    color:var(--dark);padding:8px 18px;border-radius:50px;
+    font-size:.75rem;font-weight:700;letter-spacing:.5px;
+    box-shadow:0 4px 20px rgba(201,169,110,.4);}
+  .rating-row{display:flex;align-items:center;gap:10px;}
+  .stars{color:var(--gold);font-size:1rem;letter-spacing:2px;}
+  .rating-text{font-size:.82rem;color:var(--gray);}
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-wrap{background:linear-gradient(135deg,var(--rose),var(--blush));
+    padding:14px 0;overflow:hidden;white-space:nowrap;}
+  .marquee-track{display:inline-flex;animation:marquee 25s linear infinite;}
+  .marquee-item{padding:0 40px;font-size:.85rem;color:var(--white);font-weight:500;
+    letter-spacing:1px;display:flex;align-items:center;gap:10px;}
+  .marquee-dot{color:rgba(255,255,255,.5);font-size:.6rem;}
+
+  /* ── SERVICES ── */
+  .services{padding:100px 6%;background:var(--cream);}
+  .section-head{text-align:center;margin-bottom:56px;}
+  .sec-eyebrow{font-size:.7rem;color:var(--rose);letter-spacing:3px;font-weight:600;
+    text-transform:uppercase;margin-bottom:12px;}
+  .sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3.2rem);
+    color:var(--dark);font-weight:300;margin-bottom:12px;line-height:1.2;}
+  .sec-title strong{font-weight:600;}
+  .sec-sub{color:var(--gray);font-size:.95rem;max-width:500px;margin:0 auto;line-height:1.8;font-weight:300;}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .svc-card{border-radius:24px;overflow:hidden;cursor:pointer;
+    transition:transform .35s,box-shadow .35s;background:var(--white);
+    box-shadow:0 4px 24px rgba(0,0,0,.05);}
+  .svc-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(201,123,132,.15);}
+  .svc-top{height:160px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;}
+  .svc-s1{background:linear-gradient(135deg,#FDE8EC,#FBCDD5);}
+  .svc-s2{background:linear-gradient(135deg,#FDF0DE,#F9E0B8);}
+  .svc-s3{background:linear-gradient(135deg,#EDF7F4,#C8EAE0);}
+  .svc-s4{background:linear-gradient(135deg,#F0ECFD,#DDD0F9);}
+  .svc-s5{background:linear-gradient(135deg,#FDE8EC,#F5C0CA);}
+  .svc-s6{background:linear-gradient(135deg,#FEF6E4,#F7E4B0);}
+  .svc-body{padding:24px;}
+  .svc-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--dark);margin-bottom:8px;}
+  .svc-text{font-size:.85rem;color:var(--gray);line-height:1.65;margin-bottom:14px;font-weight:300;}
+  .svc-price{font-size:.82rem;color:var(--rose);font-weight:600;letter-spacing:.3px;}
+
+  /* ── EXPERIENCE ── */
+  .experience{padding:100px 6%;background:var(--warm);}
+  .exp-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  .exp-visual{position:relative;}
+  .exp-big{background:linear-gradient(160deg,var(--rose),var(--blush));
+    border-radius:30px 30px 100px 30px;height:420px;
+    display:flex;align-items:center;justify-content:center;font-size:100px;
+    box-shadow:0 30px 70px rgba(201,123,132,.25);}
+  .exp-float{position:absolute;bottom:-24px;right:-24px;
+    background:var(--white);border-radius:20px;padding:18px 22px;
+    box-shadow:0 12px 40px rgba(0,0,0,.1);}
+  .ef-num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--rose);font-weight:600;}
+  .ef-lbl{font-size:.75rem;color:var(--gray);letter-spacing:.5px;}
+  .exp-content .sec-eyebrow{text-align:left;}
+  .exp-content .sec-title{text-align:left;font-size:2.4rem;}
+  .exp-content p{color:var(--gray);line-height:1.85;font-size:.95rem;font-weight:300;margin-bottom:20px;}
+  .exp-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:30px;}
+  .exp-list li{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--charcoal);}
+  .exp-check{width:24px;height:24px;border-radius:50%;
+    background:linear-gradient(135deg,var(--rose),var(--blush));
+    display:flex;align-items:center;justify-content:center;color:var(--white);font-size:.65rem;flex-shrink:0;}
+
+  /* ── HOURS ── */
+  .hours{padding:90px 6%;background:var(--dark);}
+  .hours-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .hours-left h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:var(--white);
+    font-weight:300;margin-bottom:16px;}
+  .hours-left h2 em{font-style:italic;color:var(--blush);}
+  .hours-left p{color:rgba(255,255,255,.55);line-height:1.8;font-size:.92rem;font-weight:300;margin-bottom:28px;}
+  .contact-items{display:flex;flex-direction:column;gap:14px;}
+  .ci{display:flex;align-items:center;gap:14px;}
+  .ci-icon{width:40px;height:40px;border-radius:10px;
+    background:rgba(201,123,132,.15);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+  .ci-val{color:rgba(255,255,255,.8);font-size:.9rem;}
+  .hours-table{display:flex;flex-direction:column;gap:10px;}
+  .h-row{display:flex;justify-content:space-between;align-items:center;
+    padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.06);}
+  .h-day{color:rgba(255,255,255,.7);font-size:.88rem;}
+  .h-time.open{color:var(--blush);font-weight:600;font-size:.88rem;}
+  .h-time.closed{color:rgba(255,255,255,.25);font-size:.88rem;}
+
+  /* ── BOOKING ── */
+  .booking{padding:100px 6%;background:var(--cream);}
+  .book-inner{max-width:680px;margin:0 auto;}
+  .book-inner .section-head{margin-bottom:40px;}
+  .book-card{background:var(--white);border-radius:30px;padding:44px;
+    box-shadow:0 20px 70px rgba(201,123,132,.12);border:1px solid rgba(201,123,132,.08);}
+  .f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .f-group{display:flex;flex-direction:column;gap:6px;}
+  .f-group label{font-size:.72rem;color:var(--rose);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;}
+  .f-group input,.f-group select,.f-group textarea{
+    padding:13px 16px;border:1.5px solid rgba(201,123,132,.2);border-radius:14px;
+    font-family:'Jost',sans-serif;font-size:.9rem;color:var(--dark);
+    background:var(--cream);outline:none;transition:border-color .2s,background .2s;}
+  .f-group input:focus,.f-group select:focus,.f-group textarea:focus{
+    border-color:var(--rose);background:var(--white);}
+  .f-group textarea{resize:none;height:90px;}
+  .f-full{grid-column:1/-1;}
+  .f-submit{width:100%;padding:16px;border:none;border-radius:50px;cursor:pointer;
+    background:linear-gradient(135deg,var(--rose),var(--blush));color:var(--white);
+    font-size:1rem;font-weight:600;font-family:'Jost',sans-serif;letter-spacing:.5px;
+    box-shadow:0 10px 36px rgba(201,123,132,.35);transition:transform .2s,box-shadow .2s;margin-top:8px;}
+  .f-submit:hover{transform:translateY(-2px);box-shadow:0 16px 46px rgba(201,123,132,.45);}
+
+  /* ── FAQ ── */
+  .faq{padding:90px 6%;background:var(--warm);}
+  .faq-inner{max-width:720px;margin:0 auto;}
+  .faq-list{margin-top:44px;display:flex;flex-direction:column;gap:12px;}
+  .faq-item{background:var(--white);border-radius:18px;overflow:hidden;
+    box-shadow:0 2px 18px rgba(0,0,0,.05);border:1px solid rgba(201,123,132,.06);}
+  .faq-q{padding:20px 24px;font-weight:500;font-size:.92rem;color:var(--dark);
+    cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+    transition:color .2s;}
+  .faq-q:hover{color:var(--rose);}
+  .faq-arrow{color:var(--blush);font-size:1.1rem;transition:transform .3s;}
+  .faq-a{padding:0 24px 18px;font-size:.88rem;color:var(--gray);line-height:1.75;
+    font-weight:300;display:none;}
+  .faq-item.open .faq-a{display:block;}
+  .faq-item.open .faq-q{color:var(--rose);}
+  .faq-item.open .faq-arrow{transform:rotate(180deg);}
+
+  /* ── FOOTER ── */
+  footer{background:#1C1212;padding:56px 6% 28px;color:rgba(255,255,255,.5);}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+  .fb-name{font-family:'Cormorant Garamond',serif;color:var(--white);font-size:1.4rem;font-weight:600;}
+  .fb-name span{display:block;font-size:.6rem;font-family:'Jost',sans-serif;
+    color:var(--gold);letter-spacing:3px;font-weight:500;margin-top:2px;}
+  .fb-desc{margin-top:14px;font-size:.85rem;line-height:1.8;font-weight:300;}
+  .fc h4{color:rgba(255,255,255,.8);font-size:.85rem;font-weight:600;
+    letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px;}
+  .fc a{display:block;color:rgba(255,255,255,.45);text-decoration:none;
+    font-size:.83rem;margin-bottom:9px;font-weight:300;transition:color .2s;}
+  .fc a:hover{color:var(--blush);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;
+    display:flex;justify-content:space-between;font-size:.78rem;}
+  .footer-bottom .brand{color:var(--gold);}
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-18px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes floatPetal{
+    0%{transform:translateY(0) rotate(0deg);opacity:.18;}
+    50%{transform:translateY(-40px) rotate(180deg);opacity:.1;}
+    100%{transform:translateY(0) rotate(360deg);opacity:.18;}
+  }
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  @media(max-width:900px){
+    .svc-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media(max-width:768px){
+    .hero-inner,.exp-inner,.hours-inner,.footer-grid{grid-template-columns:1fr;}
+    .hero-visual,.exp-visual{display:none;}
+    .nav-links{display:none;}
+    .svc-grid{grid-template-columns:1fr 1fr;}
+    .f-row{grid-template-columns:1fr;}
+    .hero-trust{gap:18px;}
+  }
+  @media(max-width:500px){
+    .svc-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-mark">✨</div>
+    <div class="logo-name">FyzzoGlowSPA<span>Skincare · Spa · Wellness</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">About</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book a Session</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="deco-circle dc1"></div>
+  <div class="deco-circle dc2"></div>
+  <div class="deco-circle dc3"></div>
+  <div class="petal p1">🌸</div>
+  <div class="petal p2">🌺</div>
+  <div class="petal p3">🌷</div>
+  <div class="petal p4">✿</div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">🌸 Lagos' Premier Glow Destination</div>
+      <h1>Glow From<br/><strong>Within.</strong><br/><em>Radiate Always.</em></h1>
+      <p class="hero-desc">Luxury skincare and spa treatments designed to restore, rejuvenate, and reveal your most radiant self. Because you deserve to glow — every single day.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-rose">✨ Book a Session</a>
+        <a href="#services" class="btn-ghost">Explore Services →</a>
+      </div>
+      <div class="hero-trust">
+        <div class="ht"><div class="ht-num">3,500+</div><div class="ht-lbl">Clients Glowing</div></div>
+        <div class="ht"><div class="ht-num">100%</div><div class="ht-lbl">Natural Products</div></div>
+        <div class="ht"><div class="ht-num">5★</div><div class="ht-lbl">Rated in Lagos</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="glow-card">
+        <div class="card-badge">✨ Glow Up Today</div>
+        <div class="card-header">
+          <div class="card-avatar">🧖‍♀️</div>
+          <div><div class="card-title">FyzzoGlowSPA</div><div class="card-sub">Lagos, Nigeria · Open Today</div></div>
+        </div>
+        <div class="spa-imgs">
+          <div class="spa-img si1">🫧<span>Facials</span></div>
+          <div class="spa-img si2">💆‍♀️<span>Massage</span></div>
+          <div class="spa-img si3">🌿<span>Body Care</span></div>
+          <div class="spa-img si4">💅<span>Nails & Polish</span></div>
+        </div>
+        <div class="rating-row">
+          <span class="stars">★★★★★</span>
+          <span class="rating-text">Loved by 3,500+ clients in Lagos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">✨ Facial Treatments <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">💆‍♀️ Relaxation Massage <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">🌿 Organic Skincare <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">💅 Manicure & Pedicure <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">🛁 Body Scrub & Wrap <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">🌸 Anti-Ageing Therapy <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">✨ Facial Treatments <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">💆‍♀️ Relaxation Massage <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">🌿 Organic Skincare <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">💅 Manicure & Pedicure <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">🛁 Body Scrub & Wrap <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">🌸 Anti-Ageing Therapy <span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-head">
+    <div class="sec-eyebrow">Our Treatments</div>
+    <div class="sec-title">Indulge in <strong>Pure Luxury</strong></div>
+    <div class="sec-sub">Every treatment is crafted with premium, skin-loving ingredients and delivered by expert hands — so you leave looking and feeling like your best self.</div>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card">
+      <div class="svc-top svc-s1">🫧</div>
+      <div class="svc-body">
+        <div class="svc-name">Signature Facial</div>
+        <div class="svc-text">A deep-cleansing, hydrating facial tailored to your unique skin type. Includes steam, extraction, mask, and nourishing moisturiser.</div>
+        <div class="svc-price">From ₦15,000 · 60 mins</div>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-top svc-s2">💆‍♀️</div>
+      <div class="svc-body">
+        <div class="svc-name">Relaxation Massage</div>
+        <div class="svc-text">Full-body Swedish massage using warm oils to melt away tension, improve circulation, and leave your body in blissful calm.</div>
+        <div class="svc-price">From ₦18,000 · 60–90 mins</div>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-top svc-s3">🌿</div>
+      <div class="svc-body">
+        <div class="svc-name">Body Scrub & Wrap</div>
+        <div class="svc-text">Exfoliating sugar or salt scrub followed by a nourishing body wrap to polish, smooth, and deeply hydrate your skin.</div>
+        <div class="svc-price">From ₦20,000 · 75 mins</div>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-top svc-s4">💅</div>
+      <div class="svc-body">
+        <div class="svc-name">Manicure & Pedicure</div>
+        <div class="svc-text">Luxurious nail care with soak, cuticle work, shaping, and your choice of polish — classic, gel, or nail art.</div>
+        <div class="svc-price">From ₦8,000 · 45 mins</div>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-top svc-s5">🌸</div>
+      <div class="svc-body">
+        <div class="svc-name">Anti-Ageing Therapy</div>
+        <div class="svc-text">Advanced facial treatment targeting fine lines, uneven tone, and loss of firmness using potent actives and collagen-boosting techniques.</div>
+        <div class="svc-price">From ₦25,000 · 75 mins</div>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-top svc-s6">☀️</div>
+      <div class="svc-body">
+        <div class="svc-name">Glow Package</div>
+        <div class="svc-text">Our best-selling combo — facial + massage + scrub. Perfect for a full reset. Ideal for special occasions or a total pamper day.</div>
+        <div class="svc-price">From ₦45,000 · Half-Day</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="exp-inner">
+    <div class="exp-visual">
+      <div class="exp-big">🧖‍♀️</div>
+      <div class="exp-float">
+        <div class="ef-num">100%</div>
+        <div class="ef-lbl">Natural Products</div>
+      </div>
+    </div>
+    <div class="exp-content">
+      <div class="sec-eyebrow">Why FyzzoGlowSPA</div>
+      <div class="sec-title">Where <strong>Skin Meets</strong><br/><em>Self-Love</em></div>
+      <p>We believe great skin is the ultimate accessory. At FyzzoGlowSPA, every visit is a ritual — a moment to pause, restore, and reconnect with yourself.</p>
+      <ul class="exp-list">
+        <li><div class="exp-check">✓</div> Expert, trained skin therapists</li>
+        <li><div class="exp-check">✓</div> 100% natural and organic products</li>
+        <li><div class="exp-check">✓</div> Calm, luxurious spa environment</li>
+        <li><div class="exp-check">✓</div> Treatments tailored to your skin</li>
+        <li><div class="exp-check">✓</div> Flexible booking — online or by call</li>
+      </ul>
+      <a href="#booking" class="btn-rose" style="display:inline-block">Book Your Glow Session →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours" id="hours">
+  <div class="hours-inner">
+    <div class="hours-left">
+      <h2>Visit <em>Us</em></h2>
+      <p>We're nestled in the heart of Lagos, ready to welcome you into your personal sanctuary. Walk-ins are welcome — appointments are recommended.</p>
+      <div class="contact-items">
+        <div class="ci"><div class="ci-icon">📍</div><div class="ci-val">Lagos, Nigeria</div></div>
+        <div class="ci"><div class="ci-icon">📞</div><div class="ci-val">+234 000 000 0000</div></div>
+        <div class="ci"><div class="ci-icon">✉️</div><div class="ci-val">hello@fyzzoglowspa.com</div></div>
+        <div class="ci"><div class="ci-icon">📱</div><div class="ci-val">WhatsApp: +234 000 000 0000</div></div>
+      </div>
+    </div>
+    <div class="hours-table">
+      <div class="h-row"><span class="h-day">Monday – Friday</span><span class="h-time open">9:00 AM – 7:00 PM</span></div>
+      <div class="h-row"><span class="h-day">Saturday</span><span class="h-time open">9:00 AM – 6:00 PM</span></div>
+      <div class="h-row"><span class="h-day">Sunday</span><span class="h-time open">11:00 AM – 4:00 PM</span></div>
+      <div class="h-row"><span class="h-day">Public Holidays</span><span class="h-time open">By Appointment Only</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="book-inner">
+    <div class="section-head">
+      <div class="sec-eyebrow">Reserve Your Spot</div>
+      <div class="sec-title">Book a <strong>Session</strong></div>
+      <div class="sec-sub">Choose your treatment, pick a time, and leave the rest to us. We'll confirm within 24 hours.</div>
+    </div>
+    <div class="book-card">
+      <div class="f-row">
+        <div class="f-group"><label>Full Name</label><input type="text" placeholder="e.g. Adaeze Nwosu"/></div>
+        <div class="f-group"><label>Phone Number</label><input type="tel" placeholder="+234 xxx xxxx xxx"/></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group"><label>Email Address</label><input type="email" placeholder="your@email.com"/></div>
+        <div class="f-group"><label>Preferred Date</label><input type="date"/></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group f-full"><label>Treatment</label>
+          <select>
+            <option>-- Choose a Treatment --</option>
+            <option>Signature Facial</option>
+            <option>Relaxation Massage</option>
+            <option>Body Scrub & Wrap</option>
+            <option>Manicure & Pedicure</option>
+            <option>Anti-Ageing Therapy</option>
+            <option>The Glow Package (Full Day)</option>
+            <option>Not Sure – Recommend for Me</option>
+          </select>
+        </div>
+      </div>
+      <div class="f-row">
+        <div class="f-group f-full"><label>Special Requests</label>
+          <textarea placeholder="Any skin concerns, allergies, or preferences we should know about?"></textarea>
+        </div>
+      </div>
+      <button class="f-submit">🌸 Request My Glow Session</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="section-head">
+      <div class="sec-eyebrow">Questions</div>
+      <div class="sec-title">Things You May <strong>Wonder</strong></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I book an appointment? <span class="faq-arrow">▾</span></div>
+        <div class="faq-a">You can book directly through our website form, send us a WhatsApp message, or call us. We'll confirm your slot and send a reminder the day before.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Are your products safe for sensitive skin? <span class="faq-arrow">▾</span></div>
+        <div class="faq-a">Yes! All our products are 100% natural and we tailor every treatment to your skin type. Just let us know about any allergies or sensitivities when booking.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What should I do before my spa visit? <span class="faq-arrow">▾</span></div>
+        <div class="faq-a">Arrive 10 minutes early and avoid heavy makeup. Stay hydrated and come with an open mind — we'll take care of everything else!</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do you offer group or bridal bookings? <span class="faq-arrow">▾</span></div>
+        <div class="faq-a">Absolutely! We offer special packages for bridal parties, birthdays, and group pampering sessions. Contact us for a custom quote and to reserve the full space.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is your cancellation policy? <span class="faq-arrow">▾</span></div>
+        <div class="faq-a">We kindly ask for at least 24 hours notice for cancellations or rescheduling. This helps us accommodate other clients who need the slot.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="fb-name">FyzzoGlowSPA<span>Skincare · Spa · Wellness</span></div>
+      <p class="fb-desc">Your sanctuary for skin, soul, and total relaxation. Serving Lagos with luxury treatments and genuine care since day one.</p>
+    </div>
+    <div class="fc">
+      <h4>Treatments</h4>
+      <a href="#">Signature Facial</a>
+      <a href="#">Relaxation Massage</a>
+      <a href="#">Body Scrub & Wrap</a>
+      <a href="#">The Glow Package</a>
+    </div>
+    <div class="fc">
+      <h4>Contact</h4>
+      <a href="#">📍 Lagos, Nigeria</a>
+      <a href="#">📞 +234 000 000 0000</a>
+      <a href="#">✉️ hello@fyzzoglowspa.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 FyzzoGlowSPA. All rights reserved.</span>
+    <span>Built with ❤️ by <span class="brand">UD_VELOPS</span></span>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(el){
+  el.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>
